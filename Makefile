@@ -19,8 +19,16 @@ all: odvr odvr-gui buildsandec
 install: odvr odvr-gui
 	install -o root -g root -m 755 odvr $(PREFIX)/bin
 	install -o root -g root -m 755 odvr-gui $(PREFIX)/bin
-	-lsb_release -a 2>/dev/null | grep -q Ubuntu && install -o root -g root -m 644 \
-		41-odvr.rules $(SYSCONFDIR)/udev/rules.d/ && /etc/init.d/udev reload
+	@if command -v udevadm >/dev/null 2>&1; then \
+		echo "Reloading udev via udevadm..."; \
+		udevadm control --reload-rules && udevadm trigger; \
+	elif [ -x /etc/init.d/udev ]; then \
+		echo "Reloading udev via SysVinit..."; \
+		/etc/init.d/udev reload; \
+	else \
+		echo "WARNING: Could not reload udev."; \
+	fi
+
 
 release: $(BINS)
 	-rm -rf debpkg/usr debpkg/etc
