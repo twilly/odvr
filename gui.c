@@ -26,7 +26,7 @@
 #include <gdk-pixbuf/gdk-pixdata.h>
 #include <string.h>
 #include <errno.h>
-#include <error.h>
+//#include <error.h>
 #include <ctype.h>
 #include <time.h>
 #include <utime.h>
